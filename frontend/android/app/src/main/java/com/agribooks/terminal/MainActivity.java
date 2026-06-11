@@ -1,7 +1,9 @@
 package com.agribooks.terminal;
 
 import android.content.Context;
+import android.content.Intent;
 import android.net.ConnectivityManager;
+import android.net.Uri;
 import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.net.NetworkInfo;
@@ -25,6 +27,29 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(DeviceIdentityPlugin.class);
         super.onCreate(savedInstanceState);
         runOnUiThread(this::applyWebViewSmartSyncBasics);
+        handleDeepLink(getIntent());
+    }
+
+    @Override
+    public void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleDeepLink(intent);
+    }
+
+    private void handleDeepLink(Intent intent) {
+        if (intent == null) return;
+        Uri data = intent.getData();
+        if (data == null) return;
+        if (!"agri-books.com".equalsIgnoreCase(data.getHost())) return;
+        String path = data.getPath();
+        if (path == null || !path.startsWith("/doc")) return;
+        String query = data.getQuery();
+        final String full = "https://agri-books.com" + path + (query != null ? "?" + query : "");
+        WebView wv = (getBridge() != null) ? getBridge().getWebView() : null;
+        if (wv != null) {
+            wv.postDelayed(() -> wv.loadUrl(full), 350);
+        }
     }
 
     @Override

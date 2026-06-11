@@ -22,8 +22,7 @@ The only reason to rebuild the APK is if:
 
 3. **Java 17** (included with Android Studio)
 
-4. **The Senraise printer SDK file** — `printer-release.aar`
-   (Provided by your H10P supplier — Senraise)
+4. **Senraise printer SDK** — bundled in the repo as `vendor/printer-release.zip` (see Step 2)
 
 ---
 
@@ -39,12 +38,28 @@ Or download a ZIP from your Emergent project → "Save to GitHub" → clone.
 
 ---
 
-## Step 2: Place the Printer SDK
+## Step 2: Extract the Printer SDK
 
-Copy `printer-release.aar` (from your Senraise SDK folder) to:
+The Senraise `printer-release.aar` is **authorized for Sibugay Agrivet** and shipped as a zip (the loose `.aar` stays gitignored).
+
+**Windows (after clone):**
+```powershell
+cd frontend\android\app\libs
+.\extract-printer-sdk.ps1
+```
+
+**macOS / Linux:**
+```bash
+cd frontend/android/app/libs
+chmod +x extract-printer-sdk.sh && ./extract-printer-sdk.sh
+```
+
+This creates:
 ```
 frontend/android/app/libs/printer-release.aar
 ```
+
+**AI agents:** See `memory/PRINTER_SDK_VENDOR.md` — run the extract script before any Android Gradle build if `:printer-release` fails to resolve.
 
 **This file must be present before building. Without it, the build will fail.**
 
@@ -135,7 +150,9 @@ frontend/
   android/                     ← Android project (open this in Android Studio)
     app/
       libs/
-        printer-release.aar    ← ⚠️ YOU MUST ADD THIS MANUALLY
+        vendor/printer-release.zip   ← committed SDK bundle
+        extract-printer-sdk.ps1      ← run after clone (Windows)
+        printer-release.aar          ← extracted locally (gitignored)
         README.txt
       src/main/
         java/com/agribooks/terminal/

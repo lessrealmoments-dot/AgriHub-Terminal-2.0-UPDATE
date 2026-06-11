@@ -1,14 +1,26 @@
-# printer-release.aar
+Senraise H10P printer SDK (printer-release.aar)
+================================================
 
-COPY THE FILE HERE BEFORE BUILDING:
+AUTHORIZED: Sibugay Agrivet may use this SDK in the AgriSmart Terminal APK.
 
-Place `printer-release.aar` (from the Senraise H10P SDK package) into this directory:
+The .aar is NOT committed to Git (*.aar is gitignored). The repo includes:
+
+  vendor/printer-release.zip     <- committed vendor bundle
+  extract-printer-sdk.ps1          <- Windows: run this after clone
+  extract-printer-sdk.sh           <- macOS/Linux: run this after clone
+
+AFTER EVERY FRESH CLONE (before Android Studio build):
+
+  Windows:
+    cd frontend\android\app\libs
+    .\extract-printer-sdk.ps1
+
+  macOS/Linux:
+    cd frontend/android/app/libs
+    ./extract-printer-sdk.sh
+
+This creates printer-release.aar in this folder. Gradle needs it at:
+
   android/app/libs/printer-release.aar
 
-This file is NOT committed to the repository (binary files excluded via .gitignore).
-You must manually copy it here before opening the project in Android Studio.
-
-Why this directory:
-  build.gradle references it as:
-    implementation(name: 'printer-release', ext: 'aar')
-  with a flatDir repository pointing to 'libs'.
+See also: memory/PRINTER_SDK_VENDOR.md and frontend/ANDROID_BUILD_GUIDE.md

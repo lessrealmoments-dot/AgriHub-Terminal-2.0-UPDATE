@@ -135,6 +135,28 @@ public class H10PPrinterPlugin extends Plugin {
         return true;
     }
 
+    /** 58mm thermal: binarize anti-aliased WebView text before 1-bit printBitmap (stops bold bleed/ghost). */
+    private static Bitmap toThermalMonochrome(Bitmap src, int threshold) {
+        if (src == null || src.isRecycled()) return src;
+        int w = src.getWidth(), h = src.getHeight();
+        int[] pixels = new int[w * h];
+        src.getPixels(pixels, 0, w, 0, 0, w, h);
+        for (int i = 0; i < pixels.length; i++) {
+            int p = pixels[i];
+            int a = (p >>> 24) & 0xFF, r = (p >> 16) & 0xFF, g = (p >> 8) & 0xFF, b = p & 0xFF;
+            if (a < 128) {
+                pixels[i] = 0xFFFFFFFF;
+                continue;
+            }
+            int luma = (r * 77 + g * 151 + b * 28) >> 8;
+            pixels[i] = (luma < threshold) ? 0xFF000000 : 0xFFFFFFFF;
+        }
+        Bitmap out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+        out.setPixels(pixels, 0, w, 0, 0, w, h);
+        if (out != src) src.recycle();
+        return out;
+    }
+
     @PluginMethod
     public void printHtml(PluginCall call) {
         final String html = call.getString("html");
@@ -171,7 +193,12 @@ public class H10PPrinterPlugin extends Plugin {
                     return;
                 }
 
-                Bitmap toPrint = trimTrailingBlank(bitmap);
+                Bitmap trimmed = trimTrailingBlank(bitmap);
+                Bitmap toPrint = trimmed;
+                if ("thermal".equals(format)) {
+                    int threshold = optInt(call, "monoThreshold", 180);
+                    toPrint = toThermalMonochrome(trimmed, threshold);
+                }
 
                 try {
                     SrPrinter sp = SrPrinter.getInstance(appCtx);

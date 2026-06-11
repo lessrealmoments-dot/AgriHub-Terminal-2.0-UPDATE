@@ -1,0 +1,25 @@
+---
+description: Senraise H10P printer SDK — extract before Android APK builds
+globs:
+  - frontend/android/**
+  - frontend/ANDROID_BUILD_GUIDE.md
+  - memory/PRINTER_SDK_VENDOR.md
+  - memory/H10_PRINTER_COORDINATION.md
+alwaysApply: false
+---
+
+# Android printer SDK (Senraise H10P)
+
+Before building or syncing `frontend/android`, ensure `printer-release.aar` exists:
+
+```
+frontend/android/app/libs/printer-release.aar
+```
+
+If missing or Gradle reports `Could not find :printer-release:`:
+
+1. Run `frontend/android/app/libs/extract-printer-sdk.ps1` (Windows) or `extract-printer-sdk.sh` (macOS/Linux).
+2. Source zip (committed): `frontend/android/app/libs/vendor/printer-release.zip`
+3. Do **not** commit the extracted `.aar` (`*.aar` is gitignored).
+
+Full workflow: `memory/PRINTER_SDK_VENDOR.md`

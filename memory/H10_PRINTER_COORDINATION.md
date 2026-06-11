@@ -16,7 +16,7 @@ Canonical copy in this repo: `memory/H10_PRINTER_COORDINATION.md`
 
 - **H10PPrinterPlugin.java** — `printHtml`: wait for AIDL bind → headless WebView HTML→Bitmap → `PrinterInterface` SDK.
 - **AIDL** — `PrinterInterface.aidl` → service `recieptservice.com.recieptservice.service.PrinterService`.
-- **printer-release.aar** — Senraise SDK in `frontend/android/app/libs/` (gitignored; not in Git).
+- **printer-release.aar** — Senraise SDK in `frontend/android/app/libs/` (gitignored; extract from `libs/vendor/printer-release.zip` via `extract-printer-sdk.ps1` — see `memory/PRINTER_SDK_VENDOR.md`).
 - **MainActivity.java** — `registerPlugin(H10PPrinterPlugin.class)` before `super.onCreate()`.
 - **APK** — Gradle / Android Studio; live URL in `frontend/capacitor.config.ts` loads hosted web app.
 

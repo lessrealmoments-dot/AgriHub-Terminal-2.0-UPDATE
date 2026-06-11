@@ -37,7 +37,8 @@ These files ship in the **built frontend bundle** served at **agri-books.com**:
 |------|------|
 | `frontend/android/app/src/main/java/com/agribooks/terminal/H10PPrinterPlugin.java` | `SrPrinter` API, WebView→bitmap, trim blank tail, `feedLinesAfter`, `feedPaper`, delays for `<img>` |
 | `frontend/android/app/src/main/java/com/agribooks/terminal/MainActivity.java` | Registers `H10PPrinterPlugin` |
-| `frontend/android/app/libs/printer-release.aar` | Senraise SDK (**gitignored** — each builder must copy from supplier) |
+| `frontend/android/app/libs/vendor/printer-release.zip` | Senraise SDK bundle (**in Git**) — run `extract-printer-sdk.ps1` after clone |
+| `frontend/android/app/libs/printer-release.aar` | Extracted SDK (**gitignored**) — required for Gradle build |
 
 **If paper feeds forever:** ensure a **new APK** is built after `H10PPrinterPlugin.java` changes (trim / capture height / `nextLine`).
 
@@ -45,7 +46,7 @@ These files ship in the **built frontend bundle** served at **agri-books.com**:
 
 ## Build APK locally (maintainers)
 
-1. Place **`printer-release.aar`** in `frontend/android/app/libs/` (from supplier **Printer SDK**).
+1. Run **`frontend/android/app/libs/extract-printer-sdk.ps1`** (or `.sh`) to extract **`printer-release.aar`** from the vendor zip.
 2. Open **`frontend/android/`** in Android Studio → **Build → Build APK(s)**.  
    Or: `cd frontend/android` → `gradlew.bat assembleDebug` (Windows).
 3. Output: `frontend/android/app/build/outputs/apk/debug/app-debug.apk`  
@@ -60,7 +61,7 @@ Install: sideload APK on device or `adb install -r …`.
 1. **Terminal = WebView + live site.** All **PrintEngine / PrintBridge / TerminalSales** changes require **`yarn build` + deploy to agri-books.com**. Git-only updates will not show on the H10 until deploy completes.  
 2. **Printer reliability** depends on **both**: deployed JS (HTML, inline QR, `docCode`) **and** the installed APK (`H10PPrinterPlugin.java`).  
 3. Use repo **`Sibugay-Agrivet-Android`** as the Android + full-stack source of truth; use **`memory/H10_PRINTER_COORDINATION.md`** for print architecture.  
-4. **`printer-release.aar`** is not in Git; Android builders must add it per `frontend/ANDROID_BUILD_GUIDE.md`.
+4. Printer SDK: **`vendor/printer-release.zip`** is in Git; extract before build per `memory/PRINTER_SDK_VENDOR.md`.
 
 ---
 
