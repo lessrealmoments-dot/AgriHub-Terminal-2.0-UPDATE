@@ -16,7 +16,7 @@ const config: CapacitorConfig = {
 
   // Live update: APK always loads the deployed web app — no rebuild for updates
   server: {
-    url: 'https://agri-books.com',
+    url: 'https://agri-books.com/terminal',
     cleartext: false,
     androidScheme: 'https',
   },

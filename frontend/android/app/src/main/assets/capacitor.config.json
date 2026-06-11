@@ -1,0 +1,15 @@
+{
+  "appId": "com.agribooks.terminal",
+  "appName": "AgriSmart Terminal",
+  "webDir": "build",
+  "server": {
+    "url": "https://agri-books.com/terminal",
+    "cleartext": false,
+    "androidScheme": "https"
+  },
+  "android": {
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false,
+    "backgroundColor": "#1A4D2E"
+  }
+}

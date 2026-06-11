@@ -63,6 +63,8 @@ frontend/android/app/libs/printer-release.aar
 
 **This file must be present before building. Without it, the build will fail.**
 
+**Live URL config:** `app/src/main/assets/capacitor.config.json` must point to `https://agri-books.com/terminal`. Without it, the APK shows **"webpage at https://localhost/ could not be loaded"**. This file is committed in the repo; if missing, copy from `capacitor.config.ts` or run `npx cap sync android` after `npm install`.
+
 ---
 
 ## Step 3: Open in Android Studio
